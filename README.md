@@ -1,12 +1,6 @@
 # Attribute-Synthetic Generation
-
-Generate structured JSON prompts and CCTV-like synthetic pedestrian images for
-12 attributes using [Ideogram 4](https://github.com/ideogram-oss/ideogram4).
-The default configuration produces **200 samples per attribute, 2,400 samples
-in total, at 256 × 512 pixels**. With `--render`, it saves both the 2,400 original
-PNG images and 2,400 degraded JPEG variants automatically.
-
-The attribute templates were reconstructed from the saved Attribute-Synthetic
+Generate CCTV-like synthetic pedestrian images for
+12 attributes based on [Ideogram 4](https://github.com/ideogram-oss/ideogram4). The attribute templates were reconstructed from the saved Attribute-Synthetic
 prompts, including detailed fence climbing, alcohol containers, gun poses, child
 age variants, and mobility aids.
 
@@ -244,6 +238,17 @@ The bundled inference code is based on
 [LICENSE.md](LICENSE.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and the
 [upstream model license](model_licenses/LICENSE-IDEOGRAM-4-NON-COMMERCIAL).
 Model weights are downloaded separately.
+
+## Teaser figure
+
+The repository cover uses the supplied original/degraded pairs in `assets/`.
+`assets/teaser.png` is the README preview, and `assets/teaser.svg` is the
+self-contained vector version with editable text. To rebuild the cover:
+
+```bash
+python -m pip install matplotlib Pillow
+python assets/make_teaser.py
+```
 
 ## Citation
 
