@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attribute-synthetic"
+version = "0.1.0"
+description = "Structured prompts and Ideogram 4 generation for synthetic pedestrian attributes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE.md", "THIRD_PARTY_NOTICES.md", "model_licenses/*"]
+dependencies = []
+
+[project.optional-dependencies]
+degrade = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8,<5",
+]
+render = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8,<5",
+    "torch>=2.11",
+    "transformers>=5.16,<6",
+    "safetensors>=0.4.5",
+    "accelerate>=1.0.0",
+    "einops>=0.7.0",
+    "sentencepiece",
+    "pillow",
+    "huggingface_hub>=1,<2",
+    "requests>=2.28",
+    "bitsandbytes>=0.49.2",
+]
+
+[project.scripts]
+attribute-synthetic = "generate:main"
+attribute-synthetic-replay = "reproduce_samples:main"
+attribute-synthetic-degrade = "degraded:main"
+
+[tool.setuptools]
+packages = ["ideogram4"]
+py-modules = ["generate", "reproduce_samples", "degraded"]
+
+[tool.setuptools.package-dir]
+ideogram4 = "src/ideogram4"
+
+[tool.setuptools.package-data]
+ideogram4 = ["magic_prompt_system_prompts/*.txt"]
