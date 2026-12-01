@@ -1,4 +1,5 @@
 # Attribute-Synthetic Generation
+![text](assets/synthetic-samples.png)
 Generate CCTV-like synthetic pedestrian images for
 12 attributes based on [Ideogram 4](https://github.com/ideogram-oss/ideogram4). The attribute templates were reconstructed from the saved Attribute-Synthetic
 prompts, including detailed fence climbing, alcohol containers, gun poses, child
